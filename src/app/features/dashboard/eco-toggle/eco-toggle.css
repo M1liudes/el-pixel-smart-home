@@ -1,0 +1,36 @@
+.container-eco-mode {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    background-color: rgba(17, 222, 65, 0.363);
+    box-shadow: 0 0 2px #000000;
+    border: solid 2px #15c326;
+    border-radius: 0.8rem;
+    margin-bottom: 20px;
+}
+
+.text-eco-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.heading {
+    font-size: 60px;
+}
+
+.text {
+    font-size: 30px;
+}
+
+/*Checkbox*/
+.input-eco-mode {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+}
+
+.input-eco-mode input {
+    width: 100px;
+    height: 100px;
+}

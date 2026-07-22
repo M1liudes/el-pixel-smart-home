@@ -1,1 +1,13 @@
-<p>smart-card works!</p>
+<h2 class="text-font-size">{{ device().name }}</h2>
+<img [src]="'./' + device().type + '.svg'" style="width: 100px; height: 100px;">
+<span class="text-font-size">{{ value() }}{{ device().unit }}</span>
+<div class="button-card">
+    <button 
+        class="text-font-size" 
+        [disabled]="!systemActive() || value() <= device().minValue"
+        (click)="onDecrease()">-</button>
+    <button 
+        class="text-font-size" 
+        [disabled]="!systemActive() || value() >= device().maxValue"
+        (click)="onIncrease()">+</button>
+</div>

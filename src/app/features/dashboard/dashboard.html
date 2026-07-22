@@ -1,1 +1,38 @@
-<p>dashboard works!</p>
+<main class="main-content">
+    <h1 class="heading">Панель управления Smart Home</h1>
+    <div class="container-system">
+        <div class="flex-center-column container-on-off-home">
+            <span class="text-font-size">Дом</span>
+            <button (click)="smartHome.isTogleSystem()">
+                {{ smartHome.systemActive() ? 'ВКЛ' : 'ВЫКЛ' }}
+            </button>
+        </div>
+        <div class="flex-center-column container-status-home">
+            <span class="text-font-size">Статус дома:</span>
+            <div class="status-wrapper">
+                <span class="text-font-size">{{ smartHome.statusHome().text }}</span>
+                <span class="status-indicator" [ngClass]="smartHome.statusHome().type"></span>
+            </div>
+        </div>
+        <div class="flex-center-column container-energy-consumption">
+            <span class="text-energy-consumption text-font-size">Энергопотребление:</span>
+            <span class="count-energy-consumption">{{ smartHome.sumEnergyConsumption() }} Вт</span>
+        </div>
+    </div>
+
+    <app-eco-toggle 
+        [systemActive]="smartHome.systemActive()"
+        [(checked)]="smartHome.ecoMode">
+    </app-eco-toggle>
+    
+    <div class="container-card">
+    @for(device of smartHome.device(); track device.id) {
+        <app-smart-card 
+            [device]="device" 
+            [systemActive]="smartHome.systemActive()"
+            [value]="getDeviceValue(device.type)"
+            (valueChange)="onDeviceValueChange(device.type, $event)">
+        </app-smart-card>
+    }
+    </div>
+</main>

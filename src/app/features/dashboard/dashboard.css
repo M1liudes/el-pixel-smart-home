@@ -1,0 +1,96 @@
+.main-content {
+    padding: 20px;
+    color: white;
+}
+
+.heading {
+    text-align: center;
+    font-size: 80px;
+    margin-top: 0;
+}
+
+.container-system {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+    background-color: rgba(17, 222, 65, 0.363);
+    box-shadow: 0 0 2px #000000;
+    border: solid 2px #15c326;
+    border-radius: 0.8rem;
+}
+
+.flex-center-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    justify-content: center;
+    padding: 10px;
+    gap: 8px;
+}
+
+.text-font-size {
+    font-size: 30px;
+}
+
+/*Кнопка on/off*/
+.container-on-off-home {
+    gap: 0px;
+}
+
+.container-on-off-home button {
+    width: 100px;
+    height: 50px;
+    border-radius: 10px;
+}
+
+/*Статус дома*/
+.container-status-home {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.status-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.status-indicator.ok {
+    background-color: #2ecc71;
+    box-shadow: 0 0 10px #2ecc71;
+}
+
+.status-indicator.warning {
+    background-color: #f1c40f;
+    box-shadow: 0 0 10px #f1c40f;
+}
+
+.status-indicator.danger {
+    background-color: #e74c3c;
+    box-shadow: 0 0 10px #e74c3c;
+}
+
+/*Энергопотребление*/
+.count-energy-consumption {
+    font-size: 40px;
+}
+
+/*карточки*/
+.container-card {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
