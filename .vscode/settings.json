@@ -1,0 +1,13 @@
+{
+    "eslint.enable": true,
+    "eslint.format.enable": true,
+    "eslint.validate": ["html", "typescript"],
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": true,
+
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    }
+}

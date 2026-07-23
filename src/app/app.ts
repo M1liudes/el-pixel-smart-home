@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { Dashboard } from "./features/dashboard/dashboard";
+import { Dashboard } from './features/dashboard/dashboard';
 
 @Component({
-  selector: 'app-root',
-  imports: [Dashboard],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+    selector: 'app-root',
+    imports: [Dashboard],
+    templateUrl: './app.html',
+    styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('el-pixel-smart-home');
+    protected readonly title = signal('el-pixel-smart-home');
 }

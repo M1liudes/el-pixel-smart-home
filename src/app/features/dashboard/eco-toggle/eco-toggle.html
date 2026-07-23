@@ -1,12 +1,16 @@
 <div class="container-eco-mode">
     <div class="input-eco-mode">
-        <input type="checkbox"
-            [disabled]="!systemActive()" 
+        <input
+            type="checkbox"
+            [disabled]="!systemActive()"
             [checked]="checked()"
-            (change)="onToggle($event)"/>
+            (change)="onToggle($event)"
+        />
     </div>
     <div class="text-eco-mode">
         <span class="heading">Eco mode</span>
-        <span class="text">{{ checked() ? 'Эко-режим активен' : 'Эко-режим выключен' }}</span>
+        <span class="text"
+            >{{ checked() ? 'Эко-режим активен' : 'Эко-режим выключен' }}</span
+        >
     </div>
 </div>

@@ -8,7 +8,7 @@ export const SMART_DEVICES: DeviceConfig[] = [
         minValue: 0,
         maxValue: 100,
         defaultValue: 50,
-        unit: '%'
+        unit: '%',
     },
     {
         id: 'audio_1',
@@ -17,7 +17,7 @@ export const SMART_DEVICES: DeviceConfig[] = [
         minValue: 0,
         maxValue: 100,
         defaultValue: 20,
-        unit: '%'
+        unit: '%',
     },
     {
         id: 'climate_1',
@@ -26,8 +26,8 @@ export const SMART_DEVICES: DeviceConfig[] = [
         minValue: 16,
         maxValue: 30,
         defaultValue: 22,
-        unit: '°C'
-    }
+        unit: '°C',
+    },
 ];
 
 // default
@@ -36,5 +36,5 @@ export const INITIAL_HOME_STATE: SmartHomeState = {
     ecoMode: false,
     light: 50,
     audioVolume: 20,
-    temperature: 22
+    temperature: 22,
 };

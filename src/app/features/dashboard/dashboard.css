@@ -24,7 +24,7 @@
 .flex-center-column {
     display: flex;
     flex-direction: column;
-    align-items: center;    
+    align-items: center;
     justify-content: center;
     padding: 10px;
     gap: 8px;
@@ -34,7 +34,6 @@
     font-size: 30px;
 }
 
-/*Кнопка on/off*/
 .container-on-off-home {
     gap: 0px;
 }
@@ -45,7 +44,6 @@
     border-radius: 10px;
 }
 
-/*Статус дома*/
 .container-status-home {
     align-items: flex-start;
     text-align: left;
@@ -62,7 +60,9 @@
     height: 20px;
     border-radius: 50%;
     display: inline-block;
-    transition: background-color 0.3s, box-shadow 0.3s;
+    transition:
+        background-color 0.3s,
+        box-shadow 0.3s;
 }
 
 .status-indicator.ok {
@@ -80,12 +80,10 @@
     box-shadow: 0 0 10px #e74c3c;
 }
 
-/*Энергопотребление*/
 .count-energy-consumption {
     font-size: 40px;
 }
 
-/*карточки*/
 .container-card {
     display: flex;
     justify-content: center;

@@ -3,36 +3,47 @@
     <div class="container-system">
         <div class="flex-center-column container-on-off-home">
             <span class="text-font-size">Дом</span>
-            <button (click)="smartHome.isTogleSystem()">
+            <button (click)="smartHome.togleSystem()">
                 {{ smartHome.systemActive() ? 'ВКЛ' : 'ВЫКЛ' }}
             </button>
         </div>
         <div class="flex-center-column container-status-home">
             <span class="text-font-size">Статус дома:</span>
             <div class="status-wrapper">
-                <span class="text-font-size">{{ smartHome.statusHome().text }}</span>
-                <span class="status-indicator" [ngClass]="smartHome.statusHome().type"></span>
+                <span class="text-font-size"
+                    >{{ smartHome.statusHome().text }}</span
+                >
+                <span
+                    class="status-indicator"
+                    [ngClass]="smartHome.statusHome().type"
+                ></span>
             </div>
         </div>
         <div class="flex-center-column container-energy-consumption">
-            <span class="text-energy-consumption text-font-size">Энергопотребление:</span>
-            <span class="count-energy-consumption">{{ smartHome.sumEnergyConsumption() }} Вт</span>
+            <span class="text-energy-consumption text-font-size"
+                >Энергопотребление:</span
+            >
+            <span class="count-energy-consumption"
+                >{{ smartHome.sumEnergyConsumption() }} Вт</span
+            >
         </div>
     </div>
 
-    <app-eco-toggle 
+    <app-eco-toggle
         [systemActive]="smartHome.systemActive()"
-        [(checked)]="smartHome.ecoMode">
+        [(checked)]="smartHome.ecoMode"
+    >
     </app-eco-toggle>
-    
+
     <div class="container-card">
-    @for(device of smartHome.device(); track device.id) {
-        <app-smart-card 
-            [device]="device" 
+        @for(device of smartHome.device(); track device.id) {
+        <app-smart-card
+            [device]="device"
             [systemActive]="smartHome.systemActive()"
             [value]="getDeviceValue(device.type)"
-            (valueChange)="onDeviceValueChange(device.type, $event)">
+            (valueChange)="onDeviceValueChange(device.type, $event)"
+        >
         </app-smart-card>
-    }
+        }
     </div>
 </main>
