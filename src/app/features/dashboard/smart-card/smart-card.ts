@@ -13,6 +13,11 @@ export class SmartCard {
     public readonly value = input<number>(0);
     public readonly valueChange = output<number>();
 
+    public getPercent(): number {
+        const d = this.device();
+        return ((this.value() - d.minValue) / (d.maxValue - d.minValue)) * 100;
+    }
+
     public onDecrease() {
         this.valueChange.emit(-1);
     }

@@ -1,16 +1,21 @@
-<div class="container-eco-mode">
-    <div class="input-eco-mode">
+<div class="eco-card" [class.disabled]="!systemActive()">
+    <div class="eco-left">
+        <div class="eco-icon">🌿</div>
+        <div class="eco-text">
+            <span class="eco-title">Эко-режим</span>
+            <span class="eco-desc"
+                >{{ checked() ? 'Активен — свет 20%, климат 22°' : 'Выключен'
+                }}</span
+            >
+        </div>
+    </div>
+    <label class="toggle-switch">
         <input
             type="checkbox"
             [disabled]="!systemActive()"
             [checked]="checked()"
             (change)="onToggle($event)"
         />
-    </div>
-    <div class="text-eco-mode">
-        <span class="heading">Eco mode</span>
-        <span class="text"
-            >{{ checked() ? 'Эко-режим активен' : 'Эко-режим выключен' }}</span
-        >
-    </div>
+        <span class="toggle-slider"></span>
+    </label>
 </div>

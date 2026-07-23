@@ -1,33 +1,55 @@
-<main class="main-content">
-    <h1 class="heading">Панель управления Smart Home</h1>
-    <div class="container-system">
-        <div class="flex-center-column container-on-off-home">
-            <span class="text-font-size">Дом</span>
-            <button (click)="smartHome.togleSystem()">
-                {{ smartHome.systemActive() ? 'ВКЛ' : 'ВЫКЛ' }}
-            </button>
+<main class="dashboard">
+    <header class="header">
+        <div class="header-left">
+            <h1 class="title">Smart Home</h1>
+            <p class="subtitle">Панель управления</p>
         </div>
-        <div class="flex-center-column container-status-home">
-            <span class="text-font-size">Статус дома:</span>
-            <div class="status-wrapper">
-                <span class="text-font-size"
+        <div class="header-right">
+            <div class="status-badge" [ngClass]="smartHome.statusHome().type">
+                <span class="status-dot"></span>
+                <span class="status-text"
                     >{{ smartHome.statusHome().text }}</span
                 >
-                <span
-                    class="status-indicator"
-                    [ngClass]="smartHome.statusHome().type"
-                ></span>
             </div>
         </div>
-        <div class="flex-center-column container-energy-consumption">
-            <span class="text-energy-consumption text-font-size"
-                >Энергопотребление:</span
+    </header>
+
+    <section class="control-panel">
+        <div class="control-item power-control">
+            <div class="control-info">
+                <span class="control-label">Питание</span>
+                <span class="control-value"
+                    >{{ smartHome.systemActive() ? 'Активно' : 'Выключено'
+                    }}</span
+                >
+            </div>
+            <button
+                class="power-btn"
+                [class.active]="smartHome.systemActive()"
+                (click)="smartHome.togleSystem()"
             >
-            <span class="count-energy-consumption"
-                >{{ smartHome.sumEnergyConsumption() }} Вт</span
-            >
+                <span class="power-icon">⏻</span>
+            </button>
         </div>
-    </div>
+
+        <div class="control-divider"></div>
+
+        <div class="control-item energy-control">
+            <div class="control-info">
+                <span class="control-label">Энергия</span>
+                <span class="control-value energy-value"
+                    >{{ smartHome.sumEnergyConsumption() }}
+                    <small>Вт</small></span
+                >
+            </div>
+            <div class="energy-bar">
+                <div
+                    class="energy-fill"
+                    [style.width.%]="getEnergyPercent()"
+                ></div>
+            </div>
+        </div>
+    </section>
 
     <app-eco-toggle
         [systemActive]="smartHome.systemActive()"
@@ -35,15 +57,18 @@
     >
     </app-eco-toggle>
 
-    <div class="container-card">
-        @for(device of smartHome.device(); track device.id) {
-        <app-smart-card
-            [device]="device"
-            [systemActive]="smartHome.systemActive()"
-            [value]="getDeviceValue(device.type)"
-            (valueChange)="onDeviceValueChange(device.type, $event)"
-        >
-        </app-smart-card>
-        }
-    </div>
+    <section class="devices-section">
+        <h2 class="section-title">Устройства</h2>
+        <div class="devices-grid">
+            @for(device of smartHome.device(); track device.id) {
+            <app-smart-card
+                [device]="device"
+                [systemActive]="smartHome.systemActive()"
+                [value]="getDeviceValue(device.type)"
+                (valueChange)="onDeviceValueChange(device.type, $event)"
+            >
+            </app-smart-card>
+            }
+        </div>
+    </section>
 </main>

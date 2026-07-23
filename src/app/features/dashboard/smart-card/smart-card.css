@@ -1,33 +1,130 @@
-.container-card {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
 :host {
-    background-color: azure;
-    border-radius: 0.8rem;
-    width: 200px;
-    color: black;
+    display: block;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    transition: all 0.3s ease;
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.04),
+        0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.04),
+        0 12px 24px rgba(0, 0, 0, 0.06);
+}
+
+.card.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.card-header {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 5px;
-    padding: 15px;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
-.text-font-size {
-    font-size: 30px;
+.card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f4f6f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
-h2 {
-    margin-top: 5px;
-    margin-bottom: 0px;
+.card-icon img {
+    width: 24px;
+    height: 24px;
+    opacity: 0.7;
 }
 
-.button-card button {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    margin: 5px;
+.card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.card-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+.value-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1a1a2e;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+.value-unit {
+    font-size: 14px;
+    font-weight: 500;
+    color: #9ca3af;
+}
+
+.card-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ctrl-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1.5px solid #e5e7eb;
+    background: #ffffff;
+    color: #4b5563;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+    border-color: #6366f1;
+    color: #6366f1;
+    background: #eef2ff;
+}
+
+.ctrl-btn:active:not(:disabled) {
+    transform: scale(0.92);
+}
+
+.ctrl-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.ctrl-track {
+    flex: 1;
+    height: 6px;
+    background: #f0f0f5;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.ctrl-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    border-radius: 3px;
+    transition: width 0.3s ease;
 }

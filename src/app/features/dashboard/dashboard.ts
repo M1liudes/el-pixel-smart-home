@@ -20,6 +20,14 @@ export class Dashboard {
         return 0;
     }
 
+    public getEnergyPercent(): number {
+        const maxEnergy = 400;
+        return Math.min(
+            100,
+            (this.smartHome.sumEnergyConsumption() / maxEnergy) * 100,
+        );
+    }
+
     public onDeviceValueChange(
         type: 'light' | 'audio' | 'climate',
         delta: number,

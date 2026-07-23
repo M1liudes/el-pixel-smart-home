@@ -1,23 +1,33 @@
-<h2 class="text-font-size">{{ device().name }}</h2>
-<img
-    [src]="'./' + device().type + '.svg'"
-    [alt]="device().name"
-    style="width: 100px; height: 100px"
-/>
-<span class="text-font-size">{{ value() }}{{ device().unit }}</span>
-<div class="button-card">
-    <button
-        class="text-font-size"
-        [disabled]="!systemActive() || value() <= device().minValue"
-        (click)="onDecrease()"
-    >
-        -
-    </button>
-    <button
-        class="text-font-size"
-        [disabled]="!systemActive() || value() >= device().maxValue"
-        (click)="onIncrease()"
-    >
-        +
-    </button>
+<div class="card" [class.disabled]="!systemActive()">
+    <div class="card-header">
+        <div class="card-icon">
+            <img [src]="'./' + device().type + '.svg'" [alt]="device().name" />
+        </div>
+        <span class="card-name">{{ device().name }}</span>
+    </div>
+
+    <div class="card-value">
+        <span class="value-number">{{ value() }}</span>
+        <span class="value-unit">{{ device().unit }}</span>
+    </div>
+
+    <div class="card-controls">
+        <button
+            class="ctrl-btn"
+            [disabled]="!systemActive() || value() <= device().minValue"
+            (click)="onDecrease()"
+        >
+            −
+        </button>
+        <div class="ctrl-track">
+            <div class="ctrl-fill" [style.width.%]="getPercent()"></div>
+        </div>
+        <button
+            class="ctrl-btn"
+            [disabled]="!systemActive() || value() >= device().maxValue"
+            (click)="onIncrease()"
+        >
+            +
+        </button>
+    </div>
 </div>
