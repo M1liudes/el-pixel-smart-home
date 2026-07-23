@@ -15,9 +15,3 @@ export interface SmartHomeState {
     audioVolume: number;
     temperature: number;
 }
-
-export interface ToastNotification {
-    message: string;
-    type: 'warning' | 'danger' | 'info';
-    visible: boolean;
-}
