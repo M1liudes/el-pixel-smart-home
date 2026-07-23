@@ -1,0 +1,74 @@
+<main class="dashboard">
+    <header class="header">
+        <div class="header-left">
+            <h1 class="title">Smart Home</h1>
+            <p class="subtitle">Панель управления</p>
+        </div>
+        <div class="header-right">
+            <div class="status-badge" [ngClass]="smartHome.statusHome().type">
+                <span class="status-dot"></span>
+                <span class="status-text"
+                    >{{ smartHome.statusHome().text }}</span
+                >
+            </div>
+        </div>
+    </header>
+
+    <section class="control-panel">
+        <div class="control-item power-control">
+            <div class="control-info">
+                <span class="control-label">Питание</span>
+                <span class="control-value"
+                    >{{ smartHome.systemActive() ? 'Активно' : 'Выключено'
+                    }}</span
+                >
+            </div>
+            <button
+                class="power-btn"
+                [class.active]="smartHome.systemActive()"
+                (click)="smartHome.togleSystem()"
+            >
+                <span class="power-icon">⏻</span>
+            </button>
+        </div>
+
+        <div class="control-divider"></div>
+
+        <div class="control-item energy-control">
+            <div class="control-info">
+                <span class="control-label">Энергия</span>
+                <span class="control-value energy-value"
+                    >{{ smartHome.sumEnergyConsumption() }}
+                    <small>Вт</small></span
+                >
+            </div>
+            <div class="energy-bar">
+                <div
+                    class="energy-fill"
+                    [style.width.%]="getEnergyPercent()"
+                ></div>
+            </div>
+        </div>
+    </section>
+
+    <app-eco-toggle
+        [systemActive]="smartHome.systemActive()"
+        [(checked)]="smartHome.ecoMode"
+    >
+    </app-eco-toggle>
+
+    <section class="devices-section">
+        <h2 class="section-title">Устройства</h2>
+        <div class="devices-grid">
+            @for(device of smartHome.device(); track device.id) {
+            <app-smart-card
+                [device]="device"
+                [systemActive]="smartHome.systemActive()"
+                [value]="getDeviceValue(device.type)"
+                (valueChange)="onDeviceValueChange(device.type, $event)"
+            >
+            </app-smart-card>
+            }
+        </div>
+    </section>
+</main>
